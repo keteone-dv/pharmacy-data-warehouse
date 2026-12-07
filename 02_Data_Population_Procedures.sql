@@ -1,4 +1,4 @@
-﻿USE [20250439];
+USE [PharmacyDW];
 GO
 
 DROP TABLE IF EXISTS aux_pharmacy_names;
