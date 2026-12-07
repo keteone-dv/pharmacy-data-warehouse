@@ -63,14 +63,17 @@ SELECT
     SUM(CASE WHEN m.Supplier = 'Bayer Portugal' THEN f.Quantity ELSE 0 END) AS [Bayer Portugal],
     SUM(CASE WHEN m.Supplier = 'Bene Farmacêutica' THEN f.Quantity ELSE 0 END) AS [Bene Farmacêutica],
     SUM(CASE WHEN m.Supplier = 'Bluepharma' THEN f.Quantity ELSE 0 END) AS [Bluepharma],
+    SUM(CASE WHEN m.Supplier = 'Boehringer Ingelheim' THEN f.Quantity ELSE 0 END) AS [Boehringer Ingelheim],
     SUM(CASE WHEN m.Supplier = 'Generis Farmacêutica' THEN f.Quantity ELSE 0 END) AS [Generis Farmacêutica],
     SUM(CASE WHEN m.Supplier = 'GlaxoSmithKline' THEN f.Quantity ELSE 0 END) AS [GlaxoSmithKline],
     SUM(CASE WHEN m.Supplier = 'Johnson & Johnson' THEN f.Quantity ELSE 0 END) AS [Johnson & Johnson],
     SUM(CASE WHEN m.Supplier = 'Laboratórios Vitória' THEN f.Quantity ELSE 0 END) AS [Laboratórios Vitória],
     SUM(CASE WHEN m.Supplier = 'Medinfar' THEN f.Quantity ELSE 0 END) AS [Medinfar],
     SUM(CASE WHEN m.Supplier = 'Merck' THEN f.Quantity ELSE 0 END) AS [Merck],
+    SUM(CASE WHEN m.Supplier = 'Novartis' THEN f.Quantity ELSE 0 END) AS [Novartis],
     SUM(CASE WHEN m.Supplier = 'Pfizer' THEN f.Quantity ELSE 0 END) AS [Pfizer],
-    SUM(CASE WHEN m.Supplier = 'Roche' THEN f.Quantity ELSE 0 END) AS [Roche]
+    SUM(CASE WHEN m.Supplier = 'Roche' THEN f.Quantity ELSE 0 END) AS [Roche],
+    SUM(CASE WHEN m.Supplier = 'Sanofi' THEN f.Quantity ELSE 0 END) AS [Sanofi]
 FROM Fact_Sales f
 JOIN Dim_Medicine m ON f.MedicineKey = m.MedicineKey
 GROUP BY m.ActiveIngredient

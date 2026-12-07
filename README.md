@@ -21,7 +21,7 @@ A SQL Server data warehouse for analyzing pharmacy sales, built as a star schema
 | File | What it does |
 |---|---|
 | `01_Database_Creation.sql` | Creates the `PharmacyDW` database (if missing), filegroups and files, dimension tables, primary keys, the partition function and scheme, and the partitioned fact table with foreign keys |
-| `02_Data_Population_Procedures.sql` | Creates auxiliary tables with sample names, ingredients and suppliers, stored procedures that generate synthetic data, and runs them (every day of 2024, 100 customers, 100 medicines, 800 sales of 1–4 items each) |
+| `02_Data_Population_Procedures.sql` | Creates auxiliary tables with sample names, ingredients and suppliers, stored procedures that generate synthetic data, and runs them (every day of 2024, 100 customers, 100 medicines, 800 sales of 1–5 items each, 1–25 units per item) |
 | `03_All_Analytical_Queries.sql` | Answers four business questions (below) |
 
 ## Business questions
