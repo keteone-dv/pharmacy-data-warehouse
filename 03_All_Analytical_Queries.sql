@@ -1,4 +1,4 @@
-USE [20250439];
+USE [PharmacyDW];
 GO
 --What are the sales figures per weekday and per medication?
 SELECT 
@@ -17,7 +17,7 @@ GROUP BY MedicineName
 ORDER BY MedicineName;
 GO
 
--- 2. What is the total quantity sold per medication per month?Total quantity per medication per month 
+-- 2. What is the total quantity sold per medication per month?
 SELECT 
     MedicineName AS Medication,
     SUM(CASE WHEN MonthName = 'January' THEN Quantity ELSE 0 END) AS [January],
@@ -61,16 +61,19 @@ SELECT
     SUM(CASE WHEN m.Supplier = 'Astellas Pharma' THEN f.Quantity ELSE 0 END) AS [Astellas Pharma],
     SUM(CASE WHEN m.Supplier = 'AstraZeneca' THEN f.Quantity ELSE 0 END) AS [AstraZeneca],
     SUM(CASE WHEN m.Supplier = 'Bayer Portugal' THEN f.Quantity ELSE 0 END) AS [Bayer Portugal],
-    SUM(CASE WHEN m.Supplier = 'Bene Farmac陁tica' THEN f.Quantity ELSE 0 END) AS [Bene Farmac陁tica],
+    SUM(CASE WHEN m.Supplier = 'Bene Farmac锚utica' THEN f.Quantity ELSE 0 END) AS [Bene Farmac锚utica],
     SUM(CASE WHEN m.Supplier = 'Bluepharma' THEN f.Quantity ELSE 0 END) AS [Bluepharma],
-    SUM(CASE WHEN m.Supplier = 'Generis Farmac陁tica' THEN f.Quantity ELSE 0 END) AS [Generis Farmac陁tica],
+    SUM(CASE WHEN m.Supplier = 'Boehringer Ingelheim' THEN f.Quantity ELSE 0 END) AS [Boehringer Ingelheim],
+    SUM(CASE WHEN m.Supplier = 'Generis Farmac锚utica' THEN f.Quantity ELSE 0 END) AS [Generis Farmac锚utica],
     SUM(CASE WHEN m.Supplier = 'GlaxoSmithKline' THEN f.Quantity ELSE 0 END) AS [GlaxoSmithKline],
     SUM(CASE WHEN m.Supplier = 'Johnson & Johnson' THEN f.Quantity ELSE 0 END) AS [Johnson & Johnson],
-    SUM(CASE WHEN m.Supplier = 'Laborat髍ios Vit髍ia' THEN f.Quantity ELSE 0 END) AS [Laborat髍ios Vit髍ia],
+    SUM(CASE WHEN m.Supplier = 'Laborat贸rios Vit贸ria' THEN f.Quantity ELSE 0 END) AS [Laborat贸rios Vit贸ria],
     SUM(CASE WHEN m.Supplier = 'Medinfar' THEN f.Quantity ELSE 0 END) AS [Medinfar],
     SUM(CASE WHEN m.Supplier = 'Merck' THEN f.Quantity ELSE 0 END) AS [Merck],
+    SUM(CASE WHEN m.Supplier = 'Novartis' THEN f.Quantity ELSE 0 END) AS [Novartis],
     SUM(CASE WHEN m.Supplier = 'Pfizer' THEN f.Quantity ELSE 0 END) AS [Pfizer],
-    SUM(CASE WHEN m.Supplier = 'Roche' THEN f.Quantity ELSE 0 END) AS [Roche]
+    SUM(CASE WHEN m.Supplier = 'Roche' THEN f.Quantity ELSE 0 END) AS [Roche],
+    SUM(CASE WHEN m.Supplier = 'Sanofi' THEN f.Quantity ELSE 0 END) AS [Sanofi]
 FROM Fact_Sales f
 JOIN Dim_Medicine m ON f.MedicineKey = m.MedicineKey
 GROUP BY m.ActiveIngredient

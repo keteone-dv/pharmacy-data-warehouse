@@ -1,44 +1,48 @@
-use [20250439]
+IF DB_ID('PharmacyDW') IS NULL
+    CREATE DATABASE [PharmacyDW];
+GO
+
+USE [PharmacyDW]
 go
 
 -- create filegroups
 
-ALTER DATABASE [20250439] ADD FILEGROUP FG_Dim;
-ALTER DATABASE [20250439] ADD FILEGROUP FG_Idx;
-ALTER DATABASE [20250439] ADD FILEGROUP FG_Fact_Part1;
-ALTER DATABASE [20250439] ADD FILEGROUP FG_Fact_Part2;
+ALTER DATABASE [PharmacyDW] ADD FILEGROUP FG_Dim;
+ALTER DATABASE [PharmacyDW] ADD FILEGROUP FG_Idx;
+ALTER DATABASE [PharmacyDW] ADD FILEGROUP FG_Fact_Part1;
+ALTER DATABASE [PharmacyDW] ADD FILEGROUP FG_Fact_Part2;
 GO
 
 --create files for filegroups
 -- File for dimensions
-ALTER DATABASE [20250439] ADD FILE 
+ALTER DATABASE [PharmacyDW] ADD FILE 
 (NAME = 'DimFile', 
- FILENAME = 'C:\Program Files\Microsoft SQL Server\MSSQL14.MSSQLSERVER\MSSQL\DATA\INF_N_ALUNO_2526_dim.ndf', 
+ FILENAME = 'C:\Program Files\Microsoft SQL Server\MSSQL14.MSSQLSERVER\MSSQL\DATA\PharmacyDW_dim.ndf', 
  SIZE = 3MB, 
  FILEGROWTH = 1MB) 
 TO FILEGROUP FG_Dim;
 GO
 -- File for indexes
-ALTER DATABASE [20250439] ADD FILE 
+ALTER DATABASE [PharmacyDW] ADD FILE 
 (NAME = 'IdxFile', 
- FILENAME = 'C:\Program Files\Microsoft SQL Server\MSSQL14.MSSQLSERVER\MSSQL\DATA\INF_N_ALUNO_2526_idx.ndf', 
+ FILENAME = 'C:\Program Files\Microsoft SQL Server\MSSQL14.MSSQLSERVER\MSSQL\DATA\PharmacyDW_idx.ndf', 
  SIZE = 3MB,
  FILEGROWTH = 1MB) 
 TO FILEGROUP FG_Idx;
 GO
 -- File for fact table partition 1 (Jan-Jun 2024)
-ALTER DATABASE [20250439] ADD FILE 
+ALTER DATABASE [PharmacyDW] ADD FILE 
 (NAME = 'FactPart1', 
- FILENAME = 'C:\Program Files\Microsoft SQL Server\MSSQL14.MSSQLSERVER\MSSQL\DATA\INF_N_ALUNO_2526_fact1.ndf', 
+ FILENAME = 'C:\Program Files\Microsoft SQL Server\MSSQL14.MSSQLSERVER\MSSQL\DATA\PharmacyDW_fact1.ndf', 
  SIZE = 5MB,
  FILEGROWTH = 2MB) 
 TO FILEGROUP FG_Fact_Part1;
 GO
 
 -- File for fact table partition 2 (Jul-Dec 2024)
-ALTER DATABASE [20250439] ADD FILE 
+ALTER DATABASE [PharmacyDW] ADD FILE 
 (NAME = 'FactPart2', 
- FILENAME = 'C:\Program Files\Microsoft SQL Server\MSSQL14.MSSQLSERVER\MSSQL\DATA\INF_N_ALUNO_2526_fact2.ndf', 
+ FILENAME = 'C:\Program Files\Microsoft SQL Server\MSSQL14.MSSQLSERVER\MSSQL\DATA\PharmacyDW_fact2.ndf', 
  SIZE = 5MB,
  FILEGROWTH = 2MB) 
 TO FILEGROUP FG_Fact_Part2;

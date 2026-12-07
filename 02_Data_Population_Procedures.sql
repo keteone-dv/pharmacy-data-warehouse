@@ -1,4 +1,4 @@
-﻿USE [20250439];
+USE [PharmacyDW];
 GO
 
 DROP TABLE IF EXISTS aux_pharmacy_names;
@@ -115,9 +115,11 @@ BEGIN
     DECLARE @random1 INT, @random2 INT, @random3 INT;
     
     -- Load auxiliary data
-    INSERT INTO @array_medicine SELECT * FROM aux_pharmacy_names;
-    INSERT INTO @array_ingredient SELECT * FROM aux_pharmacy_ingredients;
-    INSERT INTO @array_supplier SELECT * FROM aux_pharmacy_suppliers ;
+    -- Number rows 1..N so a random number in 1..N always matches a row
+    -- (the id_aux values do not start at 1, e.g. medicine names use 51-100)
+    INSERT INTO @array_medicine SELECT ROW_NUMBER() OVER (ORDER BY id_aux), medicine_name FROM aux_pharmacy_names;
+    INSERT INTO @array_ingredient SELECT ROW_NUMBER() OVER (ORDER BY id_aux), ingredient_name FROM aux_pharmacy_ingredients;
+    INSERT INTO @array_supplier SELECT ROW_NUMBER() OVER (ORDER BY id_aux), supplier_name FROM aux_pharmacy_suppliers;
     
     -- Clear existing data
     DELETE FROM Dim_Medicine;
@@ -125,15 +127,15 @@ BEGIN
     WHILE @i <= @numRecords
     BEGIN
         -- Random medicine 
-        SET @random1 = CAST(RAND() * (@medicine_count - 1) + 1 AS INT);
+        SET @random1 = CAST(RAND() * @medicine_count AS INT) + 1;
         SELECT @tmpMedicine = medicine_name FROM @array_medicine WHERE rowid = @random1;
         
         -- Random ingredient 
-        SET @random2 = CAST(RAND() * (@ingredient_count - 1) + 1 AS INT);
+        SET @random2 = CAST(RAND() * @ingredient_count AS INT) + 1;
         SELECT @tmpIngredient = ingredient_name FROM @array_ingredient WHERE rowid = @random2;
         
         -- Random supplier 
-        SET @random3 = CAST(RAND() * (@supplier_count - 1) + 1 AS INT);
+        SET @random3 = CAST(RAND() * @supplier_count AS INT) + 1;
         SELECT @tmpSupplier = supplier_name FROM @array_supplier WHERE rowid = @random3;
         
         -- Insert into dimension table
@@ -164,7 +166,8 @@ BEGIN
     DECLARE @customerName VARCHAR(50);
     
     -- Load auxiliary data
-    INSERT INTO @array_customer SELECT * FROM aux_pharmacy_customers;
+    -- Number rows 1..N so a random number in 1..N always matches a row
+    INSERT INTO @array_customer SELECT ROW_NUMBER() OVER (ORDER BY id_aux), first_name, gender FROM aux_pharmacy_customers;
     
     -- Clear existing data
     DELETE FROM Dim_Customer;
@@ -172,7 +175,7 @@ BEGIN
     WHILE @i <= @numRecords
     BEGIN
         -- Random customer 
-        SET @random = CAST(RAND() * (@customer_count - 1) + 1 AS INT);
+        SET @random = CAST(RAND() * @customer_count AS INT) + 1;
         
         SELECT @tmpName = first_name, @tmpGender = gender 
         FROM @array_customer 
@@ -218,7 +221,8 @@ BEGIN
         SET @StartDate = DATEADD(DAY, 1, @StartDate);
     END
     
-    PRINT 'Dim_Date populated for year ' + CAST(@year AS VARCHAR) + ': ' + CAST(@@ROWCOUNT AS VARCHAR) + ' records';
+    DECLARE @rows INT = (SELECT COUNT(*) FROM Dim_Date);
+    PRINT 'Dim_Date populated for year ' + CAST(@year AS VARCHAR) + ': ' + CAST(@rows AS VARCHAR) + ' records';
 END;
 GO
 
@@ -235,7 +239,7 @@ BEGIN
     WHILE @i <= @numSales
     BEGIN
         -- Random number of items for this sale 
-        DECLARE @itemsInThisSale INT = CAST(RAND() * (@maxItems - 1) + 1 AS INT);
+        DECLARE @itemsInThisSale INT = CAST(RAND() * @maxItems AS INT) + 1;
         DECLARE @j INT = 0;
         
         -- Random date and customer for this sale
@@ -251,7 +255,7 @@ BEGIN
             DECLARE @randomMedicine INT, @randomQuantity INT;
             
             SELECT TOP 1 @randomMedicine = MedicineKey FROM Dim_Medicine ORDER BY NEWID();
-            SET @randomQuantity = CAST(RAND() * (@maxQuantity - 1) + 1 AS INT);
+            SET @randomQuantity = CAST(RAND() * @maxQuantity AS INT) + 1;
             
             INSERT INTO Fact_Sales (DateKey, CustomerKey, MedicineKey, Quantity, SaleDateKey)
             VALUES (@randomDateKey, @randomCustomer, @randomMedicine, @randomQuantity, @randomDateKey);
